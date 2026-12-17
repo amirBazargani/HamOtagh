@@ -1,0 +1,180 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "74ef3e19bc64d008ed03ecf884eb2c4c",
+    "entities": [
+      {
+        "tableName": "Student",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`studentId` TEXT NOT NULL, `name` TEXT NOT NULL, PRIMARY KEY(`studentId`))",
+        "fields": [
+          {
+            "fieldPath": "studentId",
+            "columnName": "studentId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "studentId"
+          ]
+        }
+      },
+      {
+        "tableName": "DormRequest",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `ownerId` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `submissionKey` TEXT NOT NULL, FOREIGN KEY(`ownerId`) REFERENCES `Student`(`studentId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ownerId",
+            "columnName": "ownerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "submissionKey",
+            "columnName": "submissionKey",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_DormRequest_ownerId_createdAt",
+            "unique": false,
+            "columnNames": [
+              "ownerId",
+              "createdAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_DormRequest_ownerId_createdAt` ON `${TABLE_NAME}` (`ownerId`, `createdAt`)"
+          },
+          {
+            "name": "index_DormRequest_ownerId_submissionKey",
+            "unique": true,
+            "columnNames": [
+              "ownerId",
+              "submissionKey"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_DormRequest_ownerId_submissionKey` ON `${TABLE_NAME}` (`ownerId`, `submissionKey`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Student",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "ownerId"
+            ],
+            "referencedColumns": [
+              "studentId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "Invitation",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`requestId` INTEGER NOT NULL, `inviteeId` TEXT NOT NULL, `reply` TEXT NOT NULL DEFAULT 'PENDING', `answeredAt` INTEGER, PRIMARY KEY(`requestId`, `inviteeId`), FOREIGN KEY(`requestId`) REFERENCES `DormRequest`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`inviteeId`) REFERENCES `Student`(`studentId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "requestId",
+            "columnName": "requestId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inviteeId",
+            "columnName": "inviteeId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reply",
+            "columnName": "reply",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'PENDING'"
+          },
+          {
+            "fieldPath": "answeredAt",
+            "columnName": "answeredAt",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "requestId",
+            "inviteeId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_Invitation_inviteeId",
+            "unique": false,
+            "columnNames": [
+              "inviteeId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_Invitation_inviteeId` ON `${TABLE_NAME}` (`inviteeId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "DormRequest",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "requestId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "Student",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "inviteeId"
+            ],
+            "referencedColumns": [
+              "studentId"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '74ef3e19bc64d008ed03ecf884eb2c4c')"
+    ]
+  }
+}
