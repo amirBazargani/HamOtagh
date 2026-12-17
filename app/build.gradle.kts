@@ -5,6 +5,13 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val onlineKeys = listOf("DORM_API", "DORM_AUTH_URL", "DORM_TOKEN_URL", "DORM_CLIENT")
+val online = onlineKeys.associateWith { providers.gradleProperty(it).orNull.orEmpty() }
+if (online.values.any { it.isNotBlank() }) {
+    require(online.values.all { it.isNotBlank() && it.none { c -> c == '"' || c == '\\' || c.isWhitespace() } })
+    require(onlineKeys.take(3).all { online.getValue(it).startsWith("https://") })
+}
+
 android {
     namespace = "ir.dormitory.app"
     compileSdk = 35
@@ -12,12 +19,17 @@ android {
     defaultConfig {
         applicationId = "ir.dormitory.app"
         minSdk = 26
+        manifestPlaceholders["appAuthRedirectScheme"] = "ir.dormitory.app"
+        online.forEach { (key, value) -> buildConfigField("String", key, "\"$value\"") }
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -32,6 +44,7 @@ ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
 dependencies {
     implementation(project(":core"))
+    implementation("net.openid:appauth:0.11.1")
     val compose = platform("androidx.compose:compose-bom:2025.04.01")
     implementation(compose)
     implementation("androidx.compose.material3:material3")

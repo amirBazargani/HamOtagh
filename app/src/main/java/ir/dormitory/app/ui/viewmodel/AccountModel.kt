@@ -23,13 +23,15 @@ class AccountModel(private val accounts: AccountStore) : ViewModel() {
         if (!current.value.busy) current.value = LoginState(input)
     }
 
-    fun login() {
+    fun login() = authenticate { accounts.login(current.value.input) }
+
+    fun authenticate(open: suspend () -> DormRepository?) {
         val form = current.value
         if (form.busy || form.session != null) return
         current.value = form.copy(busy = true, error = null)
         viewModelScope.launch {
             try {
-                val account = accounts.login(form.input)
+                val account = open()
                 current.value = if (account == null) form.copy(error = LoginError.NUMBER)
                 else LoginState(session = Session(account))
             } catch (cancelled: CancellationException) {

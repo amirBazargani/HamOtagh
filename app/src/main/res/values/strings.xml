@@ -63,4 +63,7 @@
     <string name="group_size">گروه %1$s نفره با خودت</string>
     <string name="results">پاسخ مهمان‌ها</string>
     <string name="scope_note">پاسخ‌ها فقط نظر اعضای گروه‌اند. تخصیص اتاق با ادارهٔ خوابگاه است.</string>
+    <string name="university">ورود با حساب دانشگاه</string>
+    <string name="online_hint">در مرورگر با حساب دانشگاهی وارد شو تا دعوت‌ها و درخواست‌هایت را روی همهٔ دستگاه‌ها ببینی.</string>
+    <string name="auth_failed">ورود انجام نشد. دسترسی حساب، اینترنت و مرورگر را بررسی کن و دوباره تلاش کن.</string>
 </resources>

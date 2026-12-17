@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.*
 import androidx.navigation.compose.*
 import ir.dormitory.app.domain.*
+import ir.dormitory.app.BuildConfig
 import ir.dormitory.app.ui.Wash
 import ir.dormitory.app.ui.screens.*
 import ir.dormitory.app.ui.viewmodel.*
@@ -22,7 +23,10 @@ fun DormApp(accounts: AccountStore, demo: List<Student>) {
         Box(Modifier.safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
             Box(Modifier.widthIn(max = 620.dp).fillMaxSize().padding(horizontal = 18.dp, vertical = 6.dp)) {
                 val session = state.session
-                if (session == null) LoginScreen(state, demo, model)
+                if (session == null) {
+                    if (BuildConfig.DORM_API.isBlank()) LoginScreen(state, demo, model)
+                    else UniversityLogin(state, model)
+                }
                 else key(session.key) { SignedIn(session.repository, model::logout) }
             }
         }
