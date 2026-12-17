@@ -52,7 +52,6 @@ fun LoginScreen(form: LoginState, accounts: List<Student>, model: AccountModel) 
                 }
             }
         }
-        Hint(tr(R.string.demo_note))
     }
 }
 

@@ -83,6 +83,6 @@ private fun DetailsBody(request: RequestDetails) {
                 member.answeredAt?.let { Hint(timestamp(it)) }
             }
         }
-        Hint(tr(R.string.scope_note))
+        Box(Modifier.padding(top = 8.dp)) { Hint(tr(R.string.scope_note)) }
     }
 }

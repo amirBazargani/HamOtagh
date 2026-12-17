@@ -1,12 +1,11 @@
 <resources>
     <string name="app_name">هم‌اتاق</string>
     <string name="login_title">ورود به هم‌اتاق</string>
-    <string name="login_explain">برای درخواست خوابگاه و پیگیری دعوت‌ها، شمارهٔ دانشجویی‌ات را وارد کن.</string>
+    <string name="login_explain">با شمارهٔ آزمایشی وارد شو. درخواست‌های خوابگاه روی همین دستگاه ذخیره می‌شوند.</string>
     <string name="number">شمارهٔ دانشجویی</string>
     <string name="login">ورود</string>
     <string name="login_error">شماره را بررسی کنید.</string>
     <string name="demo">حساب‌های آزمایشی</string>
-    <string name="demo_note">ورود با شماره فقط برای نمایش روی همین دستگاه است.</string>
     <string name="welcome">سلام، %1$s</string>
     <string name="student_id">شمارهٔ دانشجویی %1$s</string>
     <string name="logout">خروج</string>
