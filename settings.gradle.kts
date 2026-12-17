@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Dormitory"
-include(":app")
+include(":app", ":core", ":server")
