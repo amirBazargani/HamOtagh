@@ -47,10 +47,13 @@ fun Screen(
 }
 
 @Composable
-fun ScrollPage(content: @Composable ColumnScope.() -> Unit) {
+fun ScrollPage(
+    verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(10.dp),
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp), content = content,
+        verticalArrangement = verticalArrangement, content = content,
     )
 }
 

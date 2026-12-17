@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.activity.*
 import androidx.activity.compose.setContent
 import androidx.room.Room
-import ir.dormitory.app.data.local.*
+import ir.dormitory.app.data.local.DormDatabase
 import ir.dormitory.app.data.repository.LocalAccounts
 import ir.dormitory.app.navigation.DormApp
 import ir.dormitory.app.ui.DormTheme
@@ -21,6 +21,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val accounts = (application as DormApplication).accounts
-        setContent { DormTheme { DormApp(accounts, demoStudents) } }
+        setContent { DormTheme { DormApp(accounts) } }
     }
 }

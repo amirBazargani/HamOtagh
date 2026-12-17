@@ -19,10 +19,9 @@ import ir.dormitory.app.domain.Student
 import ir.dormitory.app.ui.*
 import ir.dormitory.app.ui.viewmodel.*
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun LoginScreen(form: LoginState, accounts: List<Student>, model: AccountModel) {
-    ScrollPage {
+fun LoginScreen(form: LoginState, model: AccountModel) {
+    ScrollPage(verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
         Campus()
         Text(tr(R.string.login_title), style = MaterialTheme.typography.headlineMedium)
         Hint(tr(R.string.login_explain))
@@ -37,21 +36,6 @@ fun LoginScreen(form: LoginState, accounts: List<Student>, model: AccountModel) 
         }
         Action(R.string.login, !form.busy, model::login)
         if (form.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-        HorizontalDivider(color = Line)
-        Heading(tr(R.string.demo))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            accounts.forEach { student ->
-                Surface(
-                    { model.edit(student.studentId) }, enabled = !form.busy, color = Mint,
-                    shape = RoundedCornerShape(14.dp), modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
-                        Text(student.name + "  " + student.studentId.ltr(),
-                            color = Pine, style = MaterialTheme.typography.labelMedium)
-                    }
-                }
-            }
-        }
     }
 }
 

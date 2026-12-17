@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import android.graphics.Bitmap
 import androidx.test.platform.app.InstrumentationRegistry
+import ir.dormitory.app.data.local.demoStudents
 import java.io.File
 import org.junit.Rule
 import org.junit.Test
@@ -53,6 +54,12 @@ class DormFlowTest {
 
     @Test fun saraNimaRaha() {
         await("ورود")
+        ui.onNodeWithTag("login-id").assertIsDisplayed().assertTextContains("")
+        ui.onNodeWithText("آزمایشی", substring = true).assertDoesNotExist()
+        demoStudents.forEach { student ->
+            ui.onNodeWithText(student.name, substring = true).assertDoesNotExist()
+            ui.onNodeWithText(student.studentId, substring = true).assertDoesNotExist()
+        }
         capture("login")
         login("۱۰۰۱")
         await("سلام، سارا")

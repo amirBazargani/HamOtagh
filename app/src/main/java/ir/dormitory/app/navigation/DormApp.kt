@@ -16,7 +16,7 @@ import ir.dormitory.app.ui.screens.*
 import ir.dormitory.app.ui.viewmodel.*
 
 @Composable
-fun DormApp(accounts: AccountStore, demo: List<Student>) {
+fun DormApp(accounts: AccountStore) {
     val model = viewModel { AccountModel(accounts) }
     val state by model.state.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize(), color = Wash) {
@@ -24,7 +24,7 @@ fun DormApp(accounts: AccountStore, demo: List<Student>) {
             Box(Modifier.widthIn(max = 620.dp).fillMaxSize().padding(horizontal = 18.dp, vertical = 6.dp)) {
                 val session = state.session
                 if (session == null) {
-                    if (BuildConfig.DORM_API.isBlank()) LoginScreen(state, demo, model)
+                    if (BuildConfig.DORM_API.isBlank()) LoginScreen(state, model)
                     else UniversityLogin(state, model)
                 }
                 else key(session.key) { SignedIn(session.repository, model::logout) }

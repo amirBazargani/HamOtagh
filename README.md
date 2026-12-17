@@ -3,7 +3,7 @@
 برنامهٔ فارسی اندروید برای ثبت درخواست خوابگاه، دعوت از هم‌اتاقی‌ها و مشاهدهٔ پاسخ مستقل هر نفر. نسخهٔ ۱٫۰٫۰ با Kotlin، Jetpack Compose و Material 3 نوشته شده است. در حالت پیش‌فرض تمام داده‌ها در Room روی همان دستگاه می‌مانند. تخصیص اتاق یا تخت در محدودهٔ این برنامه نیست.
 
 <p align="center">
-  <img src="docs/screenshots/login.png" width="31%" alt="ورود با حساب آزمایشی">
+  <img src="docs/screenshots/login.png" width="31%" alt="ورود با شمارهٔ دانشجویی">
   <img src="docs/screenshots/home.png" width="31%" alt="خانهٔ سارا">
   <img src="docs/screenshots/create.png" width="31%" alt="انتخاب هم‌اتاقی‌ها">
 </p>
@@ -27,7 +27,7 @@
 
 ۵. در **Tools → Device Manager → Create Virtual Device** یک گوشی و یک تصویر **API 26 یا بالاتر** انتخاب و آن را روشن کنید. تصویر API 30 برای این پروژه آزمایش شده است. برای گوشی واقعی، Developer options و USB debugging را فعال کنید، گوشی را وصل کنید و دسترسی کامپیوتر را روی گوشی تأیید کنید.
 
-۶. از نوار بالای Android Studio، پیکربندی **app** و دستگاه را انتخاب کنید و **Run ▶** را بزنید. باید صفحهٔ «ورود به هم‌اتاق» دیده شود. با لمس نام حساب شماره پر می‌شود و بعد باید «ورود» را بزنید.
+۶. از نوار بالای Android Studio، پیکربندی **app** و دستگاه را انتخاب کنید و **Run ▶** را بزنید. در صفحهٔ «ورود به هم‌اتاق» شمارهٔ دانشجویی را وارد کنید و «ورود» را بزنید. نام و شمارهٔ دانشجویان پیش از ورود نمایش داده نمی‌شود.
 
 ۷. برای ساخت APK از Terminal اندروید استودیو فرمان `./gradlew :app:assembleDebug` را اجرا کنید. در PowerShell از `.\gradlew.bat :app:assembleDebug` استفاده کنید. فایل در `app/build/outputs/apk/debug/app-debug.apk` ساخته می‌شود. کلید امضای دیباگ در مخزن قرار ندارد. اگر نسخهٔ آماده را نصب کرده‌اید و ساخت محلی به علت تفاوت امضا نصب نمی‌شود، برای حفظ داده‌های قبلی یک شبیه‌ساز دیگر انتخاب کنید. حذف اپ داده‌های Room را پاک می‌کند.
 
@@ -56,11 +56,19 @@
 
 ## راهنمای تغییر
 
+### تغییر نام و شمارهٔ دانشجویی در حالت محلی
+
+در Android Studio دو بار Shift را بزنید و فایل [DemoStudents.kt](app/src/main/java/ir/dormitory/app/data/local/DemoStudents.kt) را باز کنید. در هر ردیف مثل `Student("1001", "سارا")`، مقدار اول شمارهٔ یکتا با ارقام انگلیسی و مقدار دوم نام است. شماره را داخل گیومه نگه دارید تا صفر ابتدای آن حفظ شود. در مخزن عمومی فقط از اطلاعات ساختگی استفاده کنید.
+
+بعد از ویرایش، برنامه را دوباره اجرا کنید. در اولین تلاش برای ورود با شماره، Room شماره‌های جدید را اضافه می‌کند. در نصب قبلی، نام‌های ذخیره‌شده بازنویسی و شماره‌های قبلی حذف نمی‌شوند. برای بررسی دقیق فهرست جدید بدون از دست دادن درخواست‌های قبلی از یک شبیه‌ساز تازه استفاده کنید. اگر مقادیر جدول بالا را عوض کردید، داده‌های آزمون‌های وابسته در `app/src/test` و `app/src/sharedTest` را هم هماهنگ کنید.
+
+### سایر بخش‌های پروژه
+
 | اگر می‌خواهید این بخش را تغییر دهید | از اینجا شروع کنید |
 |---|---|
 | اعتبار شماره، اندازهٔ گروه، خلاصه و تصمیم مجاز | [GroupRules.kt](core/src/main/kotlin/ir/dormitory/app/domain/GroupRules.kt) و آزمون‌های GroupRulesTest |
 | مدل‌ها و قرارداد نشست | [domain](core/src/main/kotlin/ir/dormitory/app/domain) |
-| فهرست نمونه، سه جدول، شاخص‌ها و SQL | [data/local](app/src/main/java/ir/dormitory/app/data/local) |
+| سه جدول، شاخص‌ها و SQL | [data/local](app/src/main/java/ir/dormitory/app/data/local) |
 | تراکنش، ثبت یک‌باره، مجوز و پاسخ | [LocalAccounts.kt](app/src/main/java/ir/dormitory/app/data/repository/LocalAccounts.kt) و [Database.kt](server/src/main/kotlin/ir/dormitory/server/Database.kt) |
 | متن، رنگ و اندازه | [strings.xml](app/src/main/res/values/strings.xml) و [Theme.kt](app/src/main/java/ir/dormitory/app/ui/Theme.kt) |
 | صفحه‌ها، مؤلفه‌ها و وضعیت | [ui](app/src/main/java/ir/dormitory/app/ui) و [navigation](app/src/main/java/ir/dormitory/app/navigation) |
