@@ -3,12 +3,26 @@ package ir.dormitory.app
 import androidx.compose.ui.test.*
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import android.graphics.Bitmap
+import androidx.test.platform.app.InstrumentationRegistry
+import java.io.File
 import org.junit.Rule
 import org.junit.Test
 
 @org.junit.runner.RunWith(androidx.test.ext.junit.runners.AndroidJUnit4::class)
 class DormFlowTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+
+    // Optional emulator documentation. Images stay on the test device unless explicitly pulled.
+    private fun capture(name: String) {
+        if (InstrumentationRegistry.getArguments().getString("screens") != "true") return
+        ui.waitForIdle()
+        val instrument = InstrumentationRegistry.getInstrumentation()
+        val bitmap = requireNotNull(instrument.uiAutomation.takeScreenshot())
+        val target = File(instrument.targetContext.filesDir, "$name.png")
+        target.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+        bitmap.recycle()
+    }
 
     private fun await(text: String): SemanticsNodeInteraction {
         ui.waitUntil(60_000) { ui.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
@@ -38,8 +52,11 @@ class DormFlowTest {
     }
 
     @Test fun saraNimaRaha() {
+        await("ورود")
+        capture("login")
         login("۱۰۰۱")
         await("سلام، سارا")
+        capture("home")
         click("درخواست جدید")
         await("بازبینی درخواست")
         ui.onNodeWithTag("guest-0").performTextReplacement("1002")
@@ -54,6 +71,8 @@ class DormFlowTest {
         ui.onAllNodesWithText("در انتظار").assertCountEquals(2)
         switch("1002")
         click("دعوت‌های من")
+        await("تأیید دعوت")
+        capture("inbox")
         click("تأیید دعوت")
         await("دعوت را تأیید کردی.")
         switch("1003")
@@ -68,6 +87,7 @@ class DormFlowTest {
         await("دارای پاسخ منفی")
         await("تأیید کرد")
         await("رد کرد")
+        capture("details")
     }
 
     @Test fun recreateAndClearDraftOnAccountChange() {

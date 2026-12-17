@@ -50,7 +50,7 @@ fun Screen(
 fun ScrollPage(content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp), content = content,
+        verticalArrangement = Arrangement.spacedBy(10.dp), content = content,
     )
 }
 
@@ -60,7 +60,7 @@ fun Panel(color: Color = Color.White, content: @Composable ColumnScope.() -> Uni
         modifier = Modifier.fillMaxWidth(), color = color, shape = RoundedCornerShape(20.dp),
         border = if (color == Color.White) BorderStroke(1.dp, Line) else null,
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
     }
 }
 
@@ -124,6 +124,7 @@ fun Status(@StringRes text: Int, tone: Reply) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Totals(counts: Counts) {
     when (counts.summary) {
@@ -135,8 +136,10 @@ fun Totals(counts: Counts) {
         progress = { counts.answered.toFloat() / counts.guests },
         modifier = Modifier.fillMaxWidth().height(7.dp), color = Pine, trackColor = Line,
     )
-    Hint(tr(R.string.answered, counts.answered.fa(), counts.guests.fa()))
-    Hint(tr(R.string.count_accepted, counts.accepted.fa(), counts.guests.fa()))
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Hint(tr(R.string.answered, counts.answered.fa(), counts.guests.fa()))
+        Hint(tr(R.string.count_accepted, counts.accepted.fa(), counts.guests.fa()))
+    }
 }
 
 @Composable

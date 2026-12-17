@@ -1,6 +1,6 @@
 package ir.dormitory.app.ui.screens
 
-import android.net.Uri
+import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.*
@@ -48,12 +48,12 @@ fun UniversityLogin(state: LoginState, model: AccountModel) {
             failed = false
             try {
                 val config = AuthorizationServiceConfiguration(
-                    Uri.parse(BuildConfig.DORM_AUTH_URL), Uri.parse(BuildConfig.DORM_TOKEN_URL)
+                    BuildConfig.DORM_AUTH_URL.toUri(), BuildConfig.DORM_TOKEN_URL.toUri()
                 )
                 // AppAuth creates the state and a fresh PKCE verifier per request.
                 val request = AuthorizationRequest.Builder(
                     config, BuildConfig.DORM_CLIENT, ResponseTypeValues.CODE,
-                    Uri.parse("ir.dormitory.app:/oauth2redirect"),
+                    "ir.dormitory.app:/oauth2redirect".toUri(),
                 ).setScope("dorm").build()
                 launcher.launch(service.getAuthorizationRequestIntent(request))
             } catch (_: Exception) {

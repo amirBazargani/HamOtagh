@@ -3,7 +3,6 @@
         <item name="android:fontFamily">sans</item>
         <item name="android:windowBackground">#F6F8F5</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
         <item name="android:colorAccent">#006858</item>
     </style>
 </resources>

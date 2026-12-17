@@ -1,5 +1,7 @@
 package ir.dormitory.app.ui.screens
 
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -31,7 +33,13 @@ private val Issue.message get() = when (this) {
 fun CreateScreen(model: CreateModel, back: () -> Unit, saved: (Long) -> Unit) {
     val form by model.state.collectAsStateWithLifecycle()
     val check = model.validate(form)
-    LaunchedEffect(form.savedId) { form.savedId?.let(saved) }
+    val context = LocalContext.current
+    LaunchedEffect(form.savedId) {
+        form.savedId?.let {
+            Toast.makeText(context, R.string.saved, Toast.LENGTH_SHORT).show()
+            saved(it)
+        }
+    }
     BackHandler(form.busy) { }
     Screen(R.string.new_request, { if (!form.busy) back() }) {
         ScrollPage {
