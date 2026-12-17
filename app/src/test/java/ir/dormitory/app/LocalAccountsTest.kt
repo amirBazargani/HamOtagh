@@ -133,4 +133,25 @@ class LocalAccountsTest {
         assertEquals(CreateResult.Failed, owner.create(listOf("1002"), "late"))
         assertNull(owner.mine().firstOrNull())
     }
+
+    @Test fun t05ReopenDiskWithoutReseedingOverExistingData() = runBlocking {
+        db.close()
+        val path = "persistence-" + UUID.randomUUID() + ".db"
+        fun open() = Room.databaseBuilder(context, DormDatabase::class.java, path).build()
+        try {
+            db = open()
+            val id = login("1001").send("1002", "1003")
+            login("1002").respond(id, ACCEPTED)
+            login("1003").respond(id, REJECTED)
+            db.close()
+            db = open()
+            val result = login("1001").read(id)
+            assertEquals(id, result.id)
+            assertEquals(listOf(ACCEPTED, REJECTED), result.members.map { it.reply })
+            assertEquals(6, db.dorm().directory().size)
+        } finally {
+            db.close()
+            context.deleteDatabase(path)
+        }
+    }
 }
